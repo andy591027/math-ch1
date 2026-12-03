@@ -8,8 +8,27 @@ interface MistakesBoardProps {
   onJumpToConcept: (conceptId: string) => void;
 }
 
+const MISTAKE_SECTION_LABELS: Record<string, string> = {
+  '1-1': '1-1 數與數線',
+  '1-2': '1-2 式的運算',
+  '2-1': '2-1 指數',
+};
+
 export const MistakesBoard: React.FC<MistakesBoardProps> = ({ mistakes, onJumpToConcept }) => {
-  const [filter, setFilter] = useState<'all' | '1-1' | '1-2' | 'handwriting'>('all');
+  const [filter, setFilter] = useState<string>('all');
+
+  React.useEffect(() => {
+    setFilter('all');
+  }, [mistakes]);
+
+  const sections = React.useMemo(
+    () => Array.from(new Set(mistakes.map((m) => m.section))),
+    [mistakes]
+  );
+  const hasHandwriting = React.useMemo(
+    () => mistakes.some((m) => !!m.isFromRealHandwriting),
+    [mistakes]
+  );
 
   const list = mistakes.filter((m) => {
     if (filter === 'all') return true;
@@ -25,21 +44,24 @@ export const MistakesBoard: React.FC<MistakesBoardProps> = ({ mistakes, onJumpTo
           高頻迷思掃除區
         </div>
         <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
-          基礎生 15 大易錯雷區（含課本真實手寫錯題解析）
+          基礎生 {mistakes.length} 大易錯雷區{hasHandwriting ? '（含課本真實手寫錯題解析）' : ''}
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-          考前只要掃過這 15 個地雷，就能避開高一第 1 章 80% 的粗心與觀念扣分！
+          考前只要掃過這 {mistakes.length} 個地雷，就能避開本章節 80% 的粗心與觀念扣分！
         </p>
 
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {(
-            [
+        {(sections.length > 1 || hasHandwriting) && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {[
               { key: 'all', label: `全部雷區 (${mistakes.length})` },
-              { key: '1-1', label: '1-1 數與數線' },
-              { key: '1-2', label: '1-2 式的運算' },
-              { key: 'handwriting', label: '✍️ 真實手寫筆記雷區' },
-            ] as const
-          ).map((tab) => (
+              ...(sections.length > 1
+                ? sections.map((sec) => ({
+                    key: sec,
+                    label: MISTAKE_SECTION_LABELS[sec] ?? sec,
+                  }))
+                : []),
+              ...(hasHandwriting ? [{ key: 'handwriting', label: '✍️ 真實手寫筆記雷區' }] : []),
+            ].map((tab) => (
             <button
               key={tab.key}
               type="button"
@@ -53,7 +75,8 @@ export const MistakesBoard: React.FC<MistakesBoardProps> = ({ mistakes, onJumpTo
               {tab.label}
             </button>
           ))}
-        </div>
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

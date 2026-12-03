@@ -1,10 +1,12 @@
-export type SectionId = '1-1' | '1-2' | 'activity' | 'challenge';
+export type SectionId = '1-1' | '1-2' | 'activity' | 'challenge' | '2-1';
 
 export type VisualWidgetId =
   | 'construction'
   | 'absolute-value'
   | 'double-radical'
-  | 'am-gm';
+  | 'am-gm'
+  | 'exponent-explorer'
+  | 'half-life-lab';
 
 export interface PrerequisiteItem {
   topic: string;
@@ -33,7 +35,7 @@ export interface TutorBank {
 
 export interface ConceptUnit {
   id: string;
-  section: '1-1' | '1-2';
+  section: string;
   order: number;
   title: string;
   subtitle: string;
@@ -106,7 +108,7 @@ export interface ProblemItem {
 export interface MistakeItem {
   id: string;
   code: string;
-  section: '1-1' | '1-2';
+  section: string;
   title: string;
   isFromRealHandwriting?: boolean;
   wrongExample: string;

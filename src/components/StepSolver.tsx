@@ -28,6 +28,14 @@ interface StepSolverProps {
   onClearConceptFilter?: () => void;
 }
 
+const PROBLEM_SECTION_LABELS: Record<string, string> = {
+  '1-1': '1-1 數與數線',
+  '1-2': '1-2 式的運算',
+  activity: '學習活動',
+  challenge: '自學攻頂',
+  '2-1': '2-1 指數',
+};
+
 export const StepSolver: React.FC<StepSolverProps> = ({
   problems,
   solvedProblems,
@@ -45,6 +53,17 @@ export const StepSolver: React.FC<StepSolverProps> = ({
   const [practiceStatus, setPracticeStatus] = useState<Record<string, 'idle' | 'correct' | 'wrong'>>({});
   const [hintLevel, setHintLevel] = useState<Record<string, number>>({});
   const [showPracticeFull, setShowPracticeFull] = useState<Record<string, boolean>>({});
+
+  React.useEffect(() => {
+    setSectionFilter('all');
+    setSelectedId(problems[0]?.id ?? '');
+  }, [problems]);
+
+  const sections = React.useMemo(
+    () => Array.from(new Set(problems.map((p) => p.section))),
+    [problems]
+  );
+  const hasErrata = React.useMemo(() => problems.some((p) => !!p.isErrataCorrected), [problems]);
 
   const filteredProblems = problems.filter((p) => {
     if (filterByConceptId && p.relatedConceptId !== filterByConceptId) return false;
@@ -100,7 +119,7 @@ export const StepSolver: React.FC<StepSolverProps> = ({
               模組二｜考題明確解題區（不跳步詳解）
             </div>
             <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
-              18 題代表性考題：審題線索 × 逐關卡推演 × 類題實戰
+              {problems.length} 題代表性考題：審題線索 × 逐關卡推演 × 類題實戰
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
               每一步左邊寫「為什麼這樣想」、右邊寫標準算式，卡關隨時點「這步看不懂，問家教」。
@@ -109,16 +128,16 @@ export const StepSolver: React.FC<StepSolverProps> = ({
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {(
-            [
-              { key: 'all', label: `全部題目 (${problems.length})` },
-              { key: '1-1', label: '1-1 數與數線' },
-              { key: '1-2', label: '1-2 式的運算' },
-              { key: 'activity', label: '學習活動' },
-              { key: 'challenge', label: '自學攻頂' },
-              { key: 'errata', label: '✨ 原圖勘誤精選' },
-            ] as const
-          ).map((f) => (
+          {[
+            { key: 'all' as const, label: `全部題目 (${problems.length})` },
+            ...(sections.length > 1
+              ? sections.map((sec) => ({
+                  key: sec,
+                  label: PROBLEM_SECTION_LABELS[sec] ?? sec,
+                }))
+              : []),
+            ...(hasErrata ? [{ key: 'errata' as const, label: '✨ 原圖勘誤精選' }] : []),
+          ].map((f) => (
             <button
               key={f.key}
               type="button"

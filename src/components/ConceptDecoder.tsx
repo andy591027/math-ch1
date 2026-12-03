@@ -17,6 +17,8 @@ import { ConstructionVisualizer } from './visuals/ConstructionVisualizer';
 import { AbsoluteValueLab } from './visuals/AbsoluteValueLab';
 import { DoubleRadicalLab } from './visuals/DoubleRadicalLab';
 import { AmGmVisualizer } from './visuals/AmGmVisualizer';
+import { ExponentExplorer } from './visuals/ExponentExplorer';
+import { HalfLifeLab } from './visuals/HalfLifeLab';
 
 interface ConceptDecoderProps {
   concepts: ConceptUnit[];
@@ -37,10 +39,20 @@ function renderVisualWidget(id?: VisualWidgetId) {
       return <DoubleRadicalLab />;
     case 'am-gm':
       return <AmGmVisualizer />;
+    case 'exponent-explorer':
+      return <ExponentExplorer />;
+    case 'half-life-lab':
+      return <HalfLifeLab />;
     default:
       return null;
   }
 }
+
+const SECTION_LABELS: Record<string, string> = {
+  '1-1': '1-1 數與數線',
+  '1-2': '1-2 式的運算',
+  '2-1': '2-1 指數',
+};
 
 export const ConceptDecoder: React.FC<ConceptDecoderProps> = ({
   concepts,
@@ -50,16 +62,23 @@ export const ConceptDecoder: React.FC<ConceptDecoderProps> = ({
   onJumpToProblems,
   focusedConceptId,
 }) => {
-  const [sectionFilter, setSectionFilter] = useState<'all' | '1-1' | '1-2'>('all');
+  const [sectionFilter, setSectionFilter] = useState<string>('all');
   const [expandedId, setExpandedId] = useState<string>(focusedConceptId || concepts[0]?.id || '');
   const [openPrereqMap, setOpenPrereqMap] = useState<Record<string, boolean>>({});
 
   React.useEffect(() => {
-    if (focusedConceptId) {
+    setSectionFilter('all');
+    if (focusedConceptId && concepts.some((c) => c.id === focusedConceptId)) {
       setExpandedId(focusedConceptId);
-      setSectionFilter('all');
+    } else {
+      setExpandedId(concepts[0]?.id || '');
     }
-  }, [focusedConceptId]);
+  }, [concepts, focusedConceptId]);
+
+  const sections = React.useMemo(
+    () => Array.from(new Set(concepts.map((c) => c.section))),
+    [concepts]
+  );
 
   const filtered = concepts.filter((c) => sectionFilter === 'all' || c.section === sectionFilter);
 
@@ -78,35 +97,37 @@ export const ConceptDecoder: React.FC<ConceptDecoderProps> = ({
               模組一｜課本白話拆解區（先懂再算）
             </div>
             <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
-              10 大核心觀念：生活比喻 × 先修地基 × 紅綠燈條件
+              {concepts.length} 大核心觀念：生活比喻 × 先修地基 × 紅綠燈條件
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
               先看白話比喻抓直覺，再看公式每個符號代表什麼，最後勾選 3 句小結累積掌握度！
             </p>
           </div>
 
-          <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-bold">
-            {(
-              [
+          {sections.length > 1 && (
+            <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-bold">
+              {[
                 { key: 'all', label: `全部 (${concepts.length})` },
-                { key: '1-1', label: '1-1 數與數線 (6)' },
-                { key: '1-2', label: '1-2 式的運算 (4)' },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setSectionFilter(tab.key)}
-                className={`px-3 py-1.5 rounded-lg transition ${
-                  sectionFilter === tab.key
-                    ? 'bg-white text-blue-700 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+                ...sections.map((sec) => ({
+                  key: sec,
+                  label: `${SECTION_LABELS[sec] ?? sec} (${concepts.filter((c) => c.section === sec).length})`,
+                })),
+              ].map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setSectionFilter(tab.key)}
+                  className={`px-3 py-1.5 rounded-lg transition ${
+                    sectionFilter === tab.key
+                      ? 'bg-white text-blue-700 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

@@ -35,7 +35,8 @@ const INITIAL_WELCOME: TutorMessage = {
 };
 
 export function App() {
-  const chapter = CHAPTERS[0];
+  const [activeChapterId, setActiveChapterId] = useState<string>(CHAPTERS[0].id);
+  const chapter = CHAPTERS.find((c) => c.id === activeChapterId) ?? CHAPTERS[0];
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('concepts');
   const [focusedConceptId, setFocusedConceptId] = useState<string | null>(null);
@@ -105,10 +106,28 @@ export function App() {
 
   const totalCheckpoints = chapter.concepts.length * 3 + chapter.problems.length;
   const completedCount = useMemo(() => {
-    const tCount = Object.values(checkedTakeaways).filter(Boolean).length;
-    const pCount = Object.values(solvedProblems).filter(Boolean).length;
+    let tCount = 0;
+    for (const c of chapter.concepts) {
+      for (let idx = 0; idx < c.keyTakeaways.length; idx++) {
+        if (checkedTakeaways[`${c.id}-${idx}`]) tCount += 1;
+      }
+    }
+    const pCount = chapter.problems.filter((p) => !!solvedProblems[p.id]).length;
     return tCount + pCount;
-  }, [checkedTakeaways, solvedProblems]);
+  }, [chapter, checkedTakeaways, solvedProblems]);
+
+  const handleSelectChapter = (nextId: string) => {
+    const nextChapter = CHAPTERS.find((c) => c.id === nextId);
+    if (!nextChapter) return;
+    setActiveChapterId(nextId);
+    setFocusedConceptId(null);
+    setFilterProblemByConcept(null);
+    setTutorContext({
+      kind: 'general',
+      title: `${nextChapter.numberLabel}《${nextChapter.title}》總覽`,
+      summaryText: nextChapter.subtitle,
+    });
+  };
 
   const progressPct = Math.round((completedCount / Math.max(1, totalCheckpoints)) * 100);
 
@@ -177,23 +196,42 @@ export function App() {
       {/* 頂部導航列 */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
         <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-          {/* Brand */}
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs shrink-0">
-              <GraduationCap className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
-                  高一數學・{chapter.numberLabel}
-                </span>
-                <h1 className="text-sm sm:text-base font-extrabold text-slate-900">
-                  {chapter.title}・白話防跳步互動家教站
-                </h1>
+          {/* Brand + 章節切換 */}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                <GraduationCap className="w-5 h-5" />
               </div>
-              <p className="hidden sm:block text-[11px] text-slate-500">
-                {chapter.subtitle}
-              </p>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
+                    高一數學・{chapter.numberLabel}
+                  </span>
+                  <h1 className="text-sm sm:text-base font-extrabold text-slate-900">
+                    {chapter.title}・白話防跳步互動家教站
+                  </h1>
+                </div>
+                <p className="hidden sm:block text-[11px] text-slate-500">
+                  {chapter.subtitle}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1 bg-amber-50 p-1 rounded-xl border border-amber-200 text-xs font-bold">
+              {CHAPTERS.map((ch) => (
+                <button
+                  key={ch.id}
+                  type="button"
+                  onClick={() => handleSelectChapter(ch.id)}
+                  className={`px-2.5 py-1 rounded-lg transition ${
+                    ch.id === chapter.id
+                      ? 'bg-amber-500 text-white shadow-xs'
+                      : 'text-amber-900 hover:bg-amber-100'
+                  }`}
+                >
+                  {ch.numberLabel} {ch.title}
+                </button>
+              ))}
             </div>
           </div>
 

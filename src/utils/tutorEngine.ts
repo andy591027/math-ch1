@@ -111,6 +111,20 @@ export function buildOfflineTutorReply(
   if (normalizedInput.includes('[-∞') || normalizedInput.includes('∞]')) {
     return '👍 範圍數字找對了！\n\n🔍 **區間括號檢查**：因為 $\\pm\\infty$ 永遠摸不到，所以旁邊**絕對不能用中括號 `[` 或 `]`**，只能用小括號 `(` 或 `)` 喔！';
   }
+  if (normalizedInput.includes('0^0') || normalizedInput.includes('0的0次方')) {
+    return '🔍 這是 2-1 指數的大地雷！雖然「非零實數的 $0$ 次方都是 $1$」，但 **$0^0$ 與 $0^{-n}$ 都是無意義（不定義）**的，因為牽涉到分母為 $0$！';
+  }
+  if (
+    (normalizedInput.includes('負') && normalizedInput.includes('次方')) ||
+    normalizedInput.includes('2^-3=-8') ||
+    normalizedInput.includes('=-8') ||
+    normalizedInput.includes('=-27')
+  ) {
+    return '🔍 小心！指數裡的負號**不是負數**，而是「**取倒數（搬到分母）**」！例如 $2^{-3} = +\\frac{1}{2^3} = \\frac{1}{8}$，$9^{-\\frac{3}{2}} = \\frac{1}{27}$ 喔！';
+  }
+  if (normalizedInput.includes('2.3×10') || normalizedInput.includes('2.3*10')) {
+    return '👍 四捨五入的方向對了！\n\n🔍 **有效數字檢查**：題目若要求「三位有效數字」，$2.295$ 進位後要寫成 **$2.30 \\times 10^3$**，末尾的 `0` 不能省略喔！';
+  }
   if (normalizedInput.includes('怎麼') || normalizedInput.includes('為什麼') || normalizedInput.includes('不懂') || normalizedInput.includes('卡住')) {
     if (concept) {
       return `我陪你一起拆解！看這段「**${concept.title}**」時，先別背公式：\n\n💡 **先懂再算**：${concept.metaphor.story}\n\n你可以先試著回答這個小引導問題：**${concept.tutorBank.socraticQuestions[0]}**`;
@@ -118,7 +132,7 @@ export function buildOfflineTutorReply(
   }
 
   // 無法精準命中時的防捏造蘇格拉底引導
-  const contextLabel = problem ? problem.title : concept ? concept.title : '第 1 章《數與式》';
+  const contextLabel = problem ? problem.title : concept ? concept.title : '高中數學互動教材';
   return `收到你在「**${contextLabel}**」的提問／算式：「\`${userInput}\`」！\n\n為確保不直接劇透答案且不亂猜你省略的步驟，請幫我補上**你的前一步算式**（或確認題目的正負／等號條件）！\n\n你可以試著檢查這兩個線索：\n1️⃣ ${concept ? concept.tutorBank.nextStepHint : '確認題目給的正負數條件與符號意義。'}\n2️⃣ ${problem ? `檢查雷區：${problem.pitfalls[0]}` : '檢查去括號與移項時正負號有沒有跟著變！'}\n\n💡 提示：若你在右上角設定中填入 Gemini API Key，我就能直接針對任意手打算式做逐行批改喔！`;
 }
 
@@ -130,7 +144,7 @@ export async function callGeminiTutor(params: {
 }): Promise<string> {
   const { apiKey, userMessage, context, history } = params;
 
-  const systemPrompt = `你是專為「數理基礎薄弱的高一學生」設計的蘇格拉底式數學家教，嚴格依據台灣高中數學第 1 章《數與式》（1-1 數與數線、1-2 式的運算）教材。
+  const systemPrompt = `你是專為「數理基礎薄弱的高一學生」設計的蘇格拉底式數學家教，嚴格依據台灣高中數學第 1 章《數與式》（1-1 數與數線、1-2 式的運算）與第 2 章《指數與對數》（2-1 指數）教材。
 教學鐵律（必須嚴格遵守）：
 1. 繁體中文（台灣習慣用語），語氣溫暖鼓勵、白話易懂，數學式請用標準 LaTeX $...$ 包裹。
 2. 【蘇格拉底不爆雷原則】：絕對不要直接給出最終答案！先肯定學生寫對或想對的部分，再針對卡關或算錯的那一步給一個小提示或反問一個小問題，引導學生自己推下一步。
