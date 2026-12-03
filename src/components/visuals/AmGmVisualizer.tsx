@@ -51,7 +51,7 @@ export const AmGmVisualizer: React.FC = () => {
             互動家教白板（課本 p.41 半圓圖）
           </span>
           <h4 className="text-sm sm:text-base font-bold text-slate-800 mt-1">
-            算幾不等式幾何拉桿：<MathText text="$\\frac{a+b}{2} \\ge \\sqrt{ab}$" />
+            算幾不等式幾何拉桿：<MathText text={"$\\frac{a+b}{2} \\ge \\sqrt{ab}$"} />
           </h4>
         </div>
         <div className="flex rounded-lg bg-white border border-slate-200 p-0.5 text-xs font-medium">
