@@ -1,0 +1,26 @@
+# 1. 敏感資訊與環境變數
+.env
+.env.*
+*.pem
+*.key
+
+# 2. 肥大套件與編譯產物
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+*.tsbuildinfo
+
+# 3. 系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# 4. 本機知識庫與規格／驗收紀錄（依使用者決策僅留存本機不公開）
+kb/
+spec-ch1.md
+preview/
