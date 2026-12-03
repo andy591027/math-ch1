@@ -65,7 +65,7 @@ export function buildOfflineTutorReply(
     if (concept) {
       return `「**${concept.title}**」的高頻陷阱提醒：\n\n🔴 ${concept.tutorBank.commonTrapSummary}\n\n${concept.commonTraps.map((t) => `• ${t}`).join('\n')}`;
     }
-    return '第 1 章三大超級地雷：\n1. **$\sqrt{a^2}=|a|$** 不是 $a$（開根號永遠非負）\n2. **混循環小數** 沒對齊尾巴就相減\n3. **算幾不等式** 忘記「一正、二定、三相等」（尤其係數不相等時！）';
+    return '基礎生常見超級地雷：\n1. $\\sqrt{a^2}=|a|$ 不是 $a$（開根號永遠非負）\n2. **負指數是倒數**，不是負數（$2^{-3}=\\frac{1}{8}$）\n3. **算幾不等式** 忘記「一正、二定、三相等」';
   }
 
   // 2. 抓錯模式（含自由輸入算式診斷）
@@ -106,13 +106,13 @@ export function buildOfflineTutorReply(
     return '👍 你有認出要套立方和／立方差公式很棒！\n\n🔍 **公式小提醒**：立方和 $a^3+b^3=(a+b)(a^2-ab+b^2)$，第二個括號中間是 **$-ab$**（係數是 1 而且異號），千萬不要背成完全平方的 $+2ab$ 喔！';
   }
   if (normalizedInput.includes('0是自然數') || (normalizedInput.includes('0') && normalizedInput.includes('自然數'))) {
-    return '🔍 很多人這裡會中計！自然數是「數東西的數（$1, 2, 3, \\dots$）」，所以 **$0$ 不是自然數**，但 $0$ 是**整數 $\\mathbb{Z}$** 也是**有理數 $\\mathbb{Q}$**！';
+    return '🔍 很多人這裡會中計！自然數是「數東西的數（$1, 2, 3, \\dots$）」，所以 **0 不是自然數**，但 $0$ 是**整數 $\\mathbb{Z}$** 也是**有理數 $\\mathbb{Q}$**！';
   }
   if (normalizedInput.includes('[-∞') || normalizedInput.includes('∞]')) {
     return '👍 範圍數字找對了！\n\n🔍 **區間括號檢查**：因為 $\\pm\\infty$ 永遠摸不到，所以旁邊**絕對不能用中括號 `[` 或 `]`**，只能用小括號 `(` 或 `)` 喔！';
   }
   if (normalizedInput.includes('0^0') || normalizedInput.includes('0的0次方')) {
-    return '🔍 這是 2-1 指數的大地雷！雖然「非零實數的 $0$ 次方都是 $1$」，但 **$0^0$ 與 $0^{-n}$ 都是無意義（不定義）**的，因為牽涉到分母為 $0$！';
+    return '🔍 這是 2-1 指數的大地雷！雖然「非零實數的 $0$ 次方都是 $1$」，但 $0^0$ 與 $0^{-n}$ 都是**無意義（不定義）**的，因為牽涉到分母為 $0$！';
   }
   if (
     (normalizedInput.includes('負') && normalizedInput.includes('次方')) ||
@@ -123,7 +123,7 @@ export function buildOfflineTutorReply(
     return '🔍 小心！指數裡的負號**不是負數**，而是「**取倒數（搬到分母）**」！例如 $2^{-3} = +\\frac{1}{2^3} = \\frac{1}{8}$，$9^{-\\frac{3}{2}} = \\frac{1}{27}$ 喔！';
   }
   if (normalizedInput.includes('2.3×10') || normalizedInput.includes('2.3*10')) {
-    return '👍 四捨五入的方向對了！\n\n🔍 **有效數字檢查**：題目若要求「三位有效數字」，$2.295$ 進位後要寫成 **$2.30 \\times 10^3$**，末尾的 `0` 不能省略喔！';
+    return '👍 四捨五入的方向對了！\n\n🔍 **有效數字檢查**：題目若要求「三位有效數字」，$2.295$ 進位後要寫成 $2.30 \\times 10^3$，末尾的 `0` 不能省略喔！';
   }
   if (normalizedInput.includes('怎麼') || normalizedInput.includes('為什麼') || normalizedInput.includes('不懂') || normalizedInput.includes('卡住')) {
     if (concept) {

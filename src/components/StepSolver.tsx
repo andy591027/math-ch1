@@ -191,7 +191,9 @@ export const StepSolver: React.FC<StepSolverProps> = ({
                     />
                   )}
                 </div>
-                <div className="text-xs font-bold mt-0.5 truncate">{p.title}</div>
+                <div className="text-xs font-bold mt-0.5 truncate">
+                  <MathText text={p.title} />
+                </div>
               </button>
             );
           })}
@@ -228,7 +230,7 @@ export const StepSolver: React.FC<StepSolverProps> = ({
           </div>
 
           <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
-            {activeProblem.title}
+            <MathText text={activeProblem.title} />
           </h3>
 
           {activeProblem.errataNote && (

@@ -18,7 +18,7 @@ export const CH2_MISTAKES: MistakeItem[] = [
     title: '誤以為 $0^0 = 1$ 或把 $(-2)^{\\frac{1}{2}}$ 照套指數律',
     wrongExample: '認為「任何數的 0 次方都是 1」，包含 $0^0=1$；或寫 $(-2)^2 = (-2)^{4\\cdot\\frac{1}{2}}$',
     whyWrong: '$0$ 的 $0$ 次方與負次方會違反除數不為 0 規則；負數開偶次方根會跑到實數外面變虛數。',
-    correctRule: '$a^0=1$ 限 $a \\neq 0$；有理數／實數指數一律強制底數 **$a > 0$**！',
+    correctRule: '$a^0=1$ 限 $a \\neq 0$；有理數／實數指數一律強制底數 $a > 0$！',
     relatedId: 'c2-2-rational-exp',
   },
   {

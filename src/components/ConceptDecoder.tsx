@@ -166,7 +166,7 @@ export const ConceptDecoder: React.FC<ConceptDecoderProps> = ({
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-                        {concept.title}
+                        <MathText text={concept.title} />
                       </h3>
                       {concept.visualWidgetId && (
                         <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">
@@ -206,7 +206,9 @@ export const ConceptDecoder: React.FC<ConceptDecoderProps> = ({
                   <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-4">
                     <div className="flex items-center gap-2 text-amber-900 font-bold text-sm mb-1.5">
                       <Lightbulb className="w-4 h-4 text-amber-600 shrink-0" />
-                      <span>白話生活比喻：{concept.metaphor.title}</span>
+                      <span>
+                        白話生活比喻：<MathText text={concept.metaphor.title} />
+                      </span>
                     </div>
                     <p className="text-sm text-slate-700 leading-relaxed">
                       <MathText text={concept.metaphor.story} />
