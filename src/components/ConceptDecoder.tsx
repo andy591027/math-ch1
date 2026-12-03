@@ -19,6 +19,7 @@ import { DoubleRadicalLab } from './visuals/DoubleRadicalLab';
 import { AmGmVisualizer } from './visuals/AmGmVisualizer';
 import { ExponentExplorer } from './visuals/ExponentExplorer';
 import { HalfLifeLab } from './visuals/HalfLifeLab';
+import { CommonLogLab } from './visuals/CommonLogLab';
 
 interface ConceptDecoderProps {
   concepts: ConceptUnit[];
@@ -43,6 +44,8 @@ function renderVisualWidget(id?: VisualWidgetId) {
       return <ExponentExplorer />;
     case 'half-life-lab':
       return <HalfLifeLab />;
+    case 'common-log-lab':
+      return <CommonLogLab />;
     default:
       return null;
   }
@@ -52,6 +55,7 @@ const SECTION_LABELS: Record<string, string> = {
   '1-1': '1-1 數與數線',
   '1-2': '1-2 式的運算',
   '2-1': '2-1 指數',
+  '2-2': '2-2 常用對數',
 };
 
 export const ConceptDecoder: React.FC<ConceptDecoderProps> = ({

@@ -34,6 +34,7 @@ const PROBLEM_SECTION_LABELS: Record<string, string> = {
   activity: '學習活動',
   challenge: '自學攻頂',
   '2-1': '2-1 指數',
+  '2-2': '2-2 常用對數',
 };
 
 export const StepSolver: React.FC<StepSolverProps> = ({

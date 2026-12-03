@@ -1,4 +1,4 @@
-export type SectionId = '1-1' | '1-2' | 'activity' | 'challenge' | '2-1';
+export type SectionId = '1-1' | '1-2' | 'activity' | 'challenge' | '2-1' | '2-2';
 
 export type VisualWidgetId =
   | 'construction'
@@ -6,7 +6,8 @@ export type VisualWidgetId =
   | 'double-radical'
   | 'am-gm'
   | 'exponent-explorer'
-  | 'half-life-lab';
+  | 'half-life-lab'
+  | 'common-log-lab';
 
 export interface PrerequisiteItem {
   topic: string;

@@ -125,6 +125,15 @@ export function buildOfflineTutorReply(
   if (normalizedInput.includes('2.3×10') || normalizedInput.includes('2.3*10')) {
     return '👍 四捨五入的方向對了！\n\n🔍 **有效數字檢查**：題目若要求「三位有效數字」，$2.295$ 進位後要寫成 $2.30 \\times 10^3$，末尾的 `0` 不能省略喔！';
   }
+  if (normalizedInput.includes('log0') || normalizedInput.includes('log(-')) {
+    return '🔍 踩到真數禁區囉！因為 $10^x$ 永遠大於 $0$，所以 $\\log$ 裡面的真數一定要**嚴格大於 $0$**，$\\log 0$ 與 $\\log(\\text{負數})$ 都是無意義的！';
+  }
+  if (normalizedInput.includes('80000') && normalizedInput.includes('分貝')) {
+    return '🔍 小心！分貝是對數刻度，不能直接拿 $80 \\times 1000$！要先把 $1000 = 10^3$ 乘到「聲壓 $P$」上，再代回 $20\\log(P/20)$，分貝數只會多加 $20\\times 3 = 60$ 喔！';
+  }
+  if (normalizedInput.includes('ph') && normalizedInput.includes('-1.7')) {
+    return '🔍 你已經算出相差 $1.7$ 個數量級了，但方向寫反囉！因為 $\\text{pH} = -\\log[\\text{H}^+]$ 有負號，胃酸（pH 1.2）比食用醋（pH 2.9）**更酸**，氫離子濃度應該是 $10^{+1.7}$ 倍！';
+  }
   if (normalizedInput.includes('怎麼') || normalizedInput.includes('為什麼') || normalizedInput.includes('不懂') || normalizedInput.includes('卡住')) {
     if (concept) {
       return `我陪你一起拆解！看這段「**${concept.title}**」時，先別背公式：\n\n💡 **先懂再算**：${concept.metaphor.story}\n\n你可以先試著回答這個小引導問題：**${concept.tutorBank.socraticQuestions[0]}**`;
@@ -144,7 +153,7 @@ export async function callGeminiTutor(params: {
 }): Promise<string> {
   const { apiKey, userMessage, context, history } = params;
 
-  const systemPrompt = `你是專為「數理基礎薄弱的高一學生」設計的蘇格拉底式數學家教，嚴格依據台灣高中數學第 1 章《數與式》（1-1 數與數線、1-2 式的運算）與第 2 章《指數與對數》（2-1 指數）教材。
+  const systemPrompt = `你是專為「數理基礎薄弱的高一學生」設計的蘇格拉底式數學家教，嚴格依據台灣高中數學第 1 章《數與式》（1-1 數與數線、1-2 式的運算）與第 2 章《指數與對數》（2-1 指數、2-2 常用對數）教材。
 教學鐵律（必須嚴格遵守）：
 1. 繁體中文（台灣習慣用語），語氣溫暖鼓勵、白話易懂，數學式請用標準 LaTeX $...$ 包裹。
 2. 【蘇格拉底不爆雷原則】：絕對不要直接給出最終答案！先肯定學生寫對或想對的部分，再針對卡關或算錯的那一步給一個小提示或反問一個小問題，引導學生自己推下一步。
