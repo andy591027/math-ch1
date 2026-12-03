@@ -175,7 +175,7 @@ export const CH4_1_PROBLEMS: ProblemItem[] = [
     title: '動直線 $y = mx$ 與線段相交／不相交的斜率範圍',
     relatedConceptId: 'c4-1-1',
     statement:
-      '直線 $L: y = mx$ 通過原點 $O(0, 0)$，若直線 $L$ 與線段 $\\overline{AB}$（端點 $A(1, 3)$、$B(2, 1)$）**不相交，試求 $m$ 的範圍。',
+      '直線 $L: y = mx$ 通過原點 $O(0, 0)$，若直線 $L$ 與線段 $\\overline{AB}$（端點 $A(1, 3)$、$B(2, 1)$）**不相交**，試求 $m$ 的範圍。',
     keywords: [
       { text: 'y = mx 通過原點', meaning: '這條線就像固定釘在原點 $O(0,0)$ 上轉動的雷達掃描棒，斜率 $m$ 控制它的旋轉角度！' },
       { text: '與線段 AB 不相交', meaning: '先算出掃到兩個端點 $A, B$ 的邊界斜率 $m_{OA}, m_{OB}$，中間是「相交」，兩側外面才是「不相交」！' },
@@ -201,7 +201,7 @@ export const CH4_1_PROBLEMS: ProblemItem[] = [
       '不相交範圍多寫了等號（$m = 3$ 時直線正好碰到端點 $A$，算有相交喔！）。',
     ],
     practice: {
-      prompt: '【類題練習】承原題思維，若直線 $y = mx$ 與端點在 $P(2, 6)$、$Q(4, 2)$ 的線段 $\\overline{PQ}$ 相交**，則斜率 $m$ 的最大值為何？',
+      prompt: '【類題練習】承原題思維，若直線 $y = mx$ 與端點在 $P(2, 6)$、$Q(4, 2)$ 的線段 $\\overline{PQ}$ **相交**，則斜率 $m$ 的最大值為何？',
       placeholder: '輸入整數',
       acceptableAnswers: ['3'],
       answerDisplay: '$3$（相交範圍為 $\\frac{1}{2} \\le m \\le 3$）',
