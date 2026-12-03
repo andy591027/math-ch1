@@ -35,6 +35,11 @@ const PROBLEM_SECTION_LABELS: Record<string, string> = {
   challenge: '自學攻頂',
   '2-1': '2-1 指數',
   '2-2': '2-2 常用對數',
+  '3-1': '3-1 多項式運算',
+  '3-2': '3-2 簡單多項式函數',
+  '3-3': '3-3 三次與不等式',
+  '4-1': '4-1 直線方程式',
+  '4-2': '4-2 直線應用',
 };
 
 export const StepSolver: React.FC<StepSolverProps> = ({

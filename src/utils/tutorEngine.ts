@@ -134,9 +134,30 @@ export function buildOfflineTutorReply(
   if (normalizedInput.includes('ph') && normalizedInput.includes('-1.7')) {
     return '🔍 你已經算出相差 $1.7$ 個數量級了，但方向寫反囉！因為 $\\text{pH} = -\\log[\\text{H}^+]$ 有負號，胃酸（pH 1.2）比食用醋（pH 2.9）**更酸**，氫離子濃度應該是 $10^{+1.7}$ 倍！';
   }
+  if (normalizedInput.includes('缺項') || normalizedInput.includes('補0')) {
+    return '🔍 多項式除法防雷口訣：從最高次一路倒數到常數項，缺掉哪個次方就一定要補 $0$（例如 $2x^3+x^2-3$ 必須補寫成 $2x^3+x^2+0x-3$）！';
+  }
+  if (normalizedInput.includes('綜合除法') && (normalizedInput.includes('正負') || normalizedInput.includes('x+1'))) {
+    return '🔍 綜合除法右邊放什麼？永遠只記一句話：令除式 $= 0$ 解出 $x$！所以除以 $x+1$ 右邊要放 $-1$，除以 $x-3$ 要放 $+3$！';
+  }
+  if (normalizedInput.includes('平移') && (normalizedInput.includes('左') || normalizedInput.includes('右'))) {
+    return '🔍 函數與直線平移口訣：左加右減（改 $x$）、上加下減（改 $y$）！向右平移 $2$ 單位要把每個 $x$ 替換成 $(x-2)$，向左平移 $2$ 單位才替換成 $(x+2)$ 喔！';
+  }
+  if (normalizedInput.includes('重根') || normalizedInput.includes('偶次')) {
+    return '🔍 高次不等式遇到偶次方 $(x-c)^2$ 時，左右兩側正負號**不會變號**！最後一定要單獨代回 $x=c$：題目含 $\\le$ 或 $\\ge$ 就要把 $x=c$ 補進答案，嚴格 $<$ 或 $>$ 就要把 $x=c$ 排除！';
+  }
+  if (normalizedInput.includes('鉛垂') || (normalizedInput.includes('斜率') && normalizedInput.includes('0'))) {
+    return '🔍 垂直跟水平千萬別搞混：水平線（$y=k$）斜率是 $0$；鉛垂線（$x=k$）分母為 $0$，沒有斜率（不存在）！';
+  }
+  if (normalizedInput.includes('平行線') && normalizedInput.includes('距離')) {
+    return '🔍 套用兩平行線距離 $\\frac{|c_1-c_2|}{\\sqrt{a^2+b^2}}$ 前，必須確認兩條直線的 $x, y$ 係數與等號同側完全一致（例如先把 $6x+8y-6=0$ 除以 $2$ 變成 $3x+4y-3=0$）！';
+  }
+  if (normalizedInput.includes('過原點') && (normalizedInput.includes('半平面') || normalizedInput.includes('(0,0)'))) {
+    return '🔍 界線通過原點 $(0,0)$ 時，代入 $(0,0)$ 一定測不出來，記得改代 $(1, 0)$ 或 $(0, 1)$ 判斷塗哪一邊喔！';
+  }
   if (normalizedInput.includes('怎麼') || normalizedInput.includes('為什麼') || normalizedInput.includes('不懂') || normalizedInput.includes('卡住')) {
     if (concept) {
-      return `我陪你一起拆解！看這段「**${concept.title}**」時，先別背公式：\n\n💡 **先懂再算**：${concept.metaphor.story}\n\n你可以先試著回答這個小引導問題：**${concept.tutorBank.socraticQuestions[0]}**`;
+      return `我陪你一起拆解！看這段「${concept.title}」時，先別背公式：\n\n💡 **先懂再算：${concept.metaphor.story}\n\n你可以先試著回答這個小引導問題：${concept.tutorBank.socraticQuestions[0]}**`;
     }
   }
 
@@ -153,7 +174,7 @@ export async function callGeminiTutor(params: {
 }): Promise<string> {
   const { apiKey, userMessage, context, history } = params;
 
-  const systemPrompt = `你是專為「數理基礎薄弱的高一學生」設計的蘇格拉底式數學家教，嚴格依據台灣高中數學第 1 章《數與式》（1-1 數與數線、1-2 式的運算）與第 2 章《指數與對數》（2-1 指數、2-2 常用對數）教材。
+  const systemPrompt = `你是專為「數理基礎薄弱的高一學生」設計的蘇格拉底式數學家教，嚴格依據台灣高中數學第 1 章《數與式》（1-1、1-2）、第 2 章《指數與對數》（2-1、2-2）、第 3 章《多項式函數》（3-1、3-2、3-3）與第 4 章《直線方程式》（4-1、4-2）教材。
 教學鐵律（必須嚴格遵守）：
 1. 繁體中文（台灣習慣用語），語氣溫暖鼓勵、白話易懂，數學式請用標準 LaTeX $...$ 包裹。
 2. 【蘇格拉底不爆雷原則】：絕對不要直接給出最終答案！先肯定學生寫對或想對的部分，再針對卡關或算錯的那一步給一個小提示或反問一個小問題，引導學生自己推下一步。

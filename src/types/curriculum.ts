@@ -1,4 +1,15 @@
-export type SectionId = '1-1' | '1-2' | 'activity' | 'challenge' | '2-1' | '2-2';
+export type SectionId =
+  | '1-1'
+  | '1-2'
+  | 'activity'
+  | 'challenge'
+  | '2-1'
+  | '2-2'
+  | '3-1'
+  | '3-2'
+  | '3-3'
+  | '4-1'
+  | '4-2';
 
 export type VisualWidgetId =
   | 'construction'
@@ -7,7 +18,10 @@ export type VisualWidgetId =
   | 'am-gm'
   | 'exponent-explorer'
   | 'half-life-lab'
-  | 'common-log-lab';
+  | 'common-log-lab'
+  | 'parabola-lab'
+  | 'cubic-inequality-lab'
+  | 'line-halfplane-lab';
 
 export interface PrerequisiteItem {
   topic: string;
@@ -53,7 +67,7 @@ export interface ConceptUnit {
 }
 
 export interface VerticalBlock {
-  type: 'long-division' | 'decimal-subtract';
+  type: 'long-division' | 'decimal-subtract' | 'synthetic-division';
   caption: string;
   lines: string[];
   highlightNote?: string;

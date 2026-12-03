@@ -11,7 +11,11 @@ export const LongDivisionBlock: React.FC<LongDivisionBlockProps> = ({ block }) =
       <div className="flex items-center justify-between text-xs text-slate-400 mb-1.5 pb-1 border-b border-slate-700/70">
         <span className="font-medium tracking-wide">{block.caption}</span>
         <span className="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono text-[11px]">
-          {block.type === 'long-division' ? '直式長除法' : '直式對齊相減'}
+          {block.type === 'long-division'
+            ? '直式長除法'
+            : block.type === 'synthetic-division'
+              ? '綜合除法'
+              : '直式對齊相減'}
         </span>
       </div>
       <pre className="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto whitespace-pre text-emerald-100">

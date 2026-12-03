@@ -20,6 +20,9 @@ import { AmGmVisualizer } from './visuals/AmGmVisualizer';
 import { ExponentExplorer } from './visuals/ExponentExplorer';
 import { HalfLifeLab } from './visuals/HalfLifeLab';
 import { CommonLogLab } from './visuals/CommonLogLab';
+import { ParabolaLab } from './visuals/ParabolaLab';
+import { CubicInequalityLab } from './visuals/CubicInequalityLab';
+import { LineHalfPlaneLab } from './visuals/LineHalfPlaneLab';
 
 interface ConceptDecoderProps {
   concepts: ConceptUnit[];
@@ -46,6 +49,12 @@ function renderVisualWidget(id?: VisualWidgetId) {
       return <HalfLifeLab />;
     case 'common-log-lab':
       return <CommonLogLab />;
+    case 'parabola-lab':
+      return <ParabolaLab />;
+    case 'cubic-inequality-lab':
+      return <CubicInequalityLab />;
+    case 'line-halfplane-lab':
+      return <LineHalfPlaneLab />;
     default:
       return null;
   }
@@ -56,6 +65,11 @@ const SECTION_LABELS: Record<string, string> = {
   '1-2': '1-2 式的運算',
   '2-1': '2-1 指數',
   '2-2': '2-2 常用對數',
+  '3-1': '3-1 多項式運算',
+  '3-2': '3-2 簡單多項式函數',
+  '3-3': '3-3 三次與不等式',
+  '4-1': '4-1 直線方程式',
+  '4-2': '4-2 直線應用',
 };
 
 export const ConceptDecoder: React.FC<ConceptDecoderProps> = ({
@@ -109,7 +123,7 @@ export const ConceptDecoder: React.FC<ConceptDecoderProps> = ({
           </div>
 
           {sections.length > 1 && (
-            <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-bold">
+            <div className="flex flex-wrap rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-bold">
               {[
                 { key: 'all', label: `全部 (${concepts.length})` },
                 ...sections.map((sec) => ({

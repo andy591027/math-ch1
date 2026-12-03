@@ -217,7 +217,7 @@ export function App() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1 bg-amber-50 p-1 rounded-xl border border-amber-200 text-xs font-bold">
+            <div className="flex flex-wrap items-center gap-1 bg-amber-50 p-1 rounded-xl border border-amber-200 text-xs font-bold">
               {CHAPTERS.map((ch) => (
                 <button
                   key={ch.id}
